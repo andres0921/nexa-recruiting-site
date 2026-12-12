@@ -870,7 +870,7 @@ export default function NEXARecruitingSite({ page = "home" }) {
           <p className="mt-6 text-center text-sm text-indigo-100">
             Already decided NEXA is the right fit?{" "}
             <a
-              href="https://loanofficersupport.com/r/Andres27520"
+              href="https://app.bevri.ai/nexa/join/4R99WS3K"
               target="_blank"
               rel="noreferrer"
               onClick={() => trackConversion("application_click")}
