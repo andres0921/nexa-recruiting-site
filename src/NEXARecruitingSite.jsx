@@ -199,6 +199,18 @@ function BookCta() {
           Pick a time to talk
           <ArrowRight className="h-4 w-4" />
         </a>
+        <p className="text-sm text-indigo-100">
+          Already decided NEXA is the right fit?{" "}
+          <a
+            href="https://app.bevri.ai/nexa/join/4R99WS3K"
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackConversion("application_click")}
+            className="font-medium text-white underline underline-offset-4 hover:text-indigo-200"
+          >
+            Start your NEXA application
+          </a>
+        </p>
       </div>
     </section>
   )
@@ -896,6 +908,15 @@ export default function NEXARecruitingSite({ page = "home" }) {
             <a href="/faq" className="hover:text-indigo-600">FAQ</a>
             <a href="/compare" className="hover:text-indigo-600">Compare lenders</a>
             <a href="/privacy" className="hover:text-indigo-600">Privacy</a>
+            <a
+              href="https://app.bevri.ai/nexa/join/4R99WS3K"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackConversion("application_click")}
+              className="hover:text-indigo-600"
+            >
+              Start your NEXA application
+            </a>
             <a href="/book" className="font-semibold text-slate-900 hover:text-indigo-600">Book a call</a>
           </nav>
         </div>

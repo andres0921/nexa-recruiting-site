@@ -1,7 +1,28 @@
 import LicenseNotice from "../LicenseNotice"
 import { BookingModal } from "../Booking.jsx"
 import { CALENDLY_URL, bookingClick } from "../booking-actions.js"
+import { trackConversion } from "../analytics.js"
 export { CALENDLY_URL }
+
+const APPLY_URL = "https://app.bevri.ai/nexa/join/4R99WS3K"
+
+/** Small secondary application line for the dark closing booking cards. */
+export function ApplyNote() {
+  return (
+    <p className="mt-5 text-sm text-indigo-100">
+      Already decided NEXA is the right fit?{" "}
+      <a
+        href={APPLY_URL}
+        target="_blank"
+        rel="noreferrer"
+        onClick={() => trackConversion("application_click")}
+        className="font-medium text-white underline underline-offset-4 hover:text-indigo-200"
+      >
+        Start your NEXA application
+      </a>
+    </p>
+  )
+}
 
 export function CtaButton({ cta, children = "Book a 30-minute call", light = false }) {
   return (
@@ -64,6 +85,15 @@ export function CompareLayout({ crumbs = [], children }) {
             <a href="/" className="transition hover:text-slate-900">Why NEXA</a>
             <a href="/compare" className="transition hover:text-slate-900">Compare lenders</a>
             <a href="/privacy" className="transition hover:text-slate-900">Privacy</a>
+            <a
+              href={APPLY_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackConversion("application_click")}
+              className="transition hover:text-slate-900"
+            >
+              Start your NEXA application
+            </a>
             <a href="https://www.andresaviles.com" className="transition hover:text-slate-900">Andres Aviles · NMLS #2640511</a>
           </div>
         </div>

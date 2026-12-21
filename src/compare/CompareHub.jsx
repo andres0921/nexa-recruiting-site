@@ -1,4 +1,4 @@
-import { CompareLayout, CtaButton } from "./Layout.jsx"
+import { ApplyNote, CompareLayout, CtaButton } from "./Layout.jsx"
 import { ASOF, companyList, nexa, nexaFacts } from "./companies.js"
 import { AiCompare } from "./AiCompare.jsx"
 
@@ -82,6 +82,7 @@ export function CompareHub() {
           <h2 className="text-3xl font-semibold tracking-tight">Not sure which model fits you?</h2>
           <p className="mx-auto mt-4 max-w-2xl text-indigo-100">Bring your real numbers. Andres has made the move himself and will give you the honest version.</p>
           <div className="mt-8"><CtaButton cta="compare_hub_footer" light /></div>
+          <ApplyNote />
         </div>
       </section>
 

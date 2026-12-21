@@ -1,4 +1,4 @@
-import { CompareLayout, CtaButton } from "./Layout.jsx"
+import { ApplyNote, CompareLayout, CtaButton } from "./Layout.jsx"
 import { IncomeCalculator } from "./IncomeCalculator.jsx"
 import { ASOF, nexaFacts, nexaSource, bankLicensingNote } from "./companies.js"
 import { compareFaqs } from "./faqs.js"
@@ -95,6 +95,7 @@ export function ComparePage({ company: c }) {
             Bring your real numbers. Andres will give you the honest version, even if the answer is to stay put.
           </p>
           <div className="mt-8"><CtaButton cta={`compare_${c.slug}_footer`} light /></div>
+          <ApplyNote />
         </div>
       </section>
 
