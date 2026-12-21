@@ -50,8 +50,8 @@ The privacy page has untracked `mailto:loans@andresaviles.com` and `tel:+1214908
 | --- | --- |
 | How it is sent | `trackConversion("application_click")` — no destination param |
 | When it fires | Click on “Start your NEXA application” |
-| Where | Home page only, `#apply` section, below the contact line |
-| Destination (in the `href`, not in the dataLayer) | `https://loanofficersupport.com/r/Andres27520` (opens in a new tab) |
+| Where | **On `main` today:** the `#apply` section, below the contact line, on the home page (`/`) and on `/book` (both render `#apply`). **Proposed in PR #5** (`links/bevri-secondary-ctas`, not merged yet): secondary "Start your NEXA application" links in the main site footer (`/`, `/book`, `/why-nexa`, `/calculator`, `/faq`), in the closing booking section on `/why-nexa`, `/calculator` and `/faq`, in the comparison footer (`/compare`, `/compare/<slug>`, `/privacy`), and in the closing booking card on `/compare` and each `/compare/<slug>`. Every one of these links sends the same `application_click` event, so one GTM trigger and tag covers all of them. |
+| Destination (in the `href`, not in the dataLayer) | `https://app.bevri.ai/nexa/join/4R99WS3K` (opens in a new tab). This replaced the older loan officer support recruiting URL in PR #4. Do not reintroduce the old URL. |
 | Event params | None besides the event name and attribution when present. The application URL is **not** pushed as a parameter. |
 | Can it fire more than once per visit? | **Yes.** No debounce; repeated clicks each push the event. |
 
@@ -165,7 +165,7 @@ Do this in GTM Preview (Tag Assistant) against https://nexavsretail.com, in the 
 3. **`booking_time_selected` (compare, optional):** open `/compare`, click “Talk to Andres”, pick a time in the modal, and stop. Expect `cta` of `compare_header` (or the matching CTA if you used another button). Same conversion tag; booked_call should not fire.
 4. **Repeat selection:** in the same Calendly flow, go back and pick a different time. The dataLayer event will fire again. That is expected; Ads **Count: One** is what keeps one ad click from being counted twice.
 5. **`contact_click`:** still on the home `#apply` section, click “Text 214-908-5914”. Expect event `contact_click` with `method: "sms"` and `Google Ads Conversion - contact_click`. Then click “call” and expect `method: "call"` and the same tag. These tags should not fire on `/privacy` (those tel/mailto links are untracked).
-6. **`application_click`:** click “Start your NEXA application”. Expect event `application_click` and `Google Ads Conversion - application_click`. The destination is `https://loanofficersupport.com/r/Andres27520`; it is not a dataLayer field. Close the new tab.
+6. **`application_click`:** click “Start your NEXA application”. Expect event `application_click` and `Google Ads Conversion - application_click`. The destination is `https://app.bevri.ai/nexa/join/4R99WS3K`; it is not a dataLayer field. If PR #5 is merged, also click the secondary footer link and the closing-section link on `/why-nexa`, `/calculator`, `/faq` and `/compare`, and expect the same `application_click` event and tag each time. Close the new tab.
 7. **Negative checks:** navigate without clicking those elements; the three new tags should not fire on ordinary page views. Confirm the existing Google tag `AW-18004514734` and Conversion Linker still fire as they do today.
 8. After real labels are in place, optionally confirm in Google Ads conversion diagnostics / Tag Assistant that the hits use `AW-18004514734/<real-label>` and not a `PLACEHOLDER0…` label.
 
